@@ -6,5 +6,5 @@ const baseURL = `http://127.0.0.1:${port}`;
 export default defineConfig({
   testDir: "./tests/e2e",
   use: { baseURL, trace: "retain-on-failure" },
-  webServer: { command: `npm run dev -- --port ${port}`, url: baseURL },
+  webServer: { command: `bun run dev --port ${port}`, url: baseURL },
 });

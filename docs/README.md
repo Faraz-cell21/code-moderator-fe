@@ -2,7 +2,7 @@
 
 The application shell is in place. The phases below are planned. Follow them in order, with phases 4 and 5 running independently after phase 3. Complete both before phase 6. Deployment is a separate decision.
 
-Use the [API contract](../../code-moderator-be/docs/contracts/api.md) and [acceptance matrix](../../code-moderator-be/docs/contracts/acceptance.md) in the sibling backend repository. The [backend plan](../../code-moderator-be/docs/README.md) lists integration work by phase. Record component and browser results for each feature, including keyboard navigation and error states.
+Use the [API contract](https://github.com/Faraz-cell21/code-moderator-be/blob/main/docs/contracts/api.md) and [acceptance matrix](https://github.com/Faraz-cell21/code-moderator-be/blob/main/docs/contracts/acceptance.md) in the backend repository. The [backend plan](https://github.com/Faraz-cell21/code-moderator-be/blob/main/docs/README.md) lists integration work by phase. Record component and browser results for each feature, including keyboard navigation and error states.
 
 Keep server state in TanStack Query, forms in React Hook Form and Zod, and session credentials in HttpOnly cookies. Clear project caches when identity changes. Add UI dependencies as features need them.
 
