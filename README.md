@@ -1,17 +1,37 @@
 # Code Moderator frontend
 
-Standalone React and TypeScript client with Vite. Only the application shell and smoke test definitions are present. The shell does not call the API. The backend runs separately through Docker.
+This React and TypeScript project currently renders the workspace shell. It runs without the backend and makes no API calls.
 
-## Later local setup
+## Run locally
 
-Use Node 24 and npm from this directory. The lockfile pins the dependency tree. When development begins, use `npm ci`, then `npm run dev` to serve http://127.0.0.1:5173. The dev proxy forwards relative /api requests to http://127.0.0.1:8000. Override API_PROXY_TARGET in an ignored .env only when needed. Never put provider keys or database secrets in the client.
+Use Node.js 24 and npm from this directory.
 
-## Structure and testing
+```sh
+npm ci
+npm run dev
+```
 
-- `src/main.tsx` mounts the client. Keep routing, shared providers and query setup in `src/app` and global styling in `src/styles`.
-- Add domain screens and hooks under `src/features/<domain>`, reusable accessible controls under `src/components`, and the generated client and SSE utilities under `src/lib` as phases begin.
-- Keep server state in TanStack Query, forms in React Hook Form and Zod, and session credentials in HttpOnly cookies. Clear project caches when identity changes.
-- Use `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test` and `npm run build` for later checks. Vitest uses jsdom in tests/unit.
-- For future browser tests install Chromium with `npx playwright install chromium`, then use `npm run test:e2e` with port 5173 free. Playwright starts a local server. Run only when ready to launch the app.
+Open [the workspace](http://127.0.0.1:5173). Vite proxies requests under `/api` to `http://127.0.0.1:8000`. The default needs no configuration. To use another backend, set `API_PROXY_TARGET` in a local `.env.local` file. Keep credentials in the backend.
 
-Follow the [frontend phases](docs/README.md), [API design](../code-moderator-be/docs/contracts/api.md) and [shared acceptance tests](../code-moderator-be/docs/contracts/acceptance.md). Add heavy UI packages with their features. Deployment is deferred.
+## Verify a change
+
+```sh
+npm run check
+```
+
+This runs ESLint, Prettier, Vitest, TypeScript and the Vite production build. The build goes to `dist/`. Use `npm run preview` to serve it locally.
+
+For the browser smoke test, install the matching Chromium headless shell once and again after Playwright upgrades.
+
+```sh
+npx playwright install --only-shell chromium
+npm run test:e2e
+```
+
+Playwright starts its own Vite server on port 5174. You can leave the development server running.
+
+## Project layout
+
+- `src/main.tsx` mounts the app from `src/app/App.tsx`. Global styles live in `src/styles/base.css`.
+- `tests/unit` contains Vitest component tests using jsdom. `tests/e2e` contains Playwright tests.
+- The [frontend roadmap](docs/README.md) covers planned features and links to the shared contracts in the sibling backend repository.

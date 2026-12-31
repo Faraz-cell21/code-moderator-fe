@@ -1,8 +1,10 @@
 import { defineConfig } from "@playwright/test";
 
-const baseURL = "http://127.0.0.1:5173";
+const port = 5174;
+const baseURL = `http://127.0.0.1:${port}`;
+
 export default defineConfig({
   testDir: "./tests/e2e",
   use: { baseURL, trace: "retain-on-failure" },
-  webServer: { command: "npm run dev", url: baseURL },
+  webServer: { command: `npm run dev -- --port ${port}`, url: baseURL },
 });

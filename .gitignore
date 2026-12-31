@@ -4,6 +4,5 @@ coverage/
 playwright-report/
 test-results/
 .env*
-!.env.example
 *.tsbuildinfo
 *.local
