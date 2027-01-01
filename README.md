@@ -15,6 +15,8 @@ bun run dev
 
 Open [the workspace](http://127.0.0.1:5173). Vite proxies requests under `/api` to `http://127.0.0.1:8000`. The default needs no configuration. To use another backend, set `API_PROXY_TARGET` in a local `.env.local` file. Keep credentials in the backend.
 
+The [Phase 0 preview](http://127.0.0.1:5173/docs/preview.html) walks through two sample findings, their source and simulated patch decisions. It runs on the development server only. See the [handoff](docs/phase-0.md).
+
 ## Verify a change
 
 ```sh
