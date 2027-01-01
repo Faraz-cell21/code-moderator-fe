@@ -1,6 +1,6 @@
 # Frontend delivery plan
 
-The application shell is in place. The phases below are planned. Follow them in order, with phases 4 and 5 running independently after phase 3. Complete both before phase 6. Deployment is a separate decision.
+The application shell and Phase 0 review are complete. Phases 1–10 are planned. Follow them in order, with phases 4 and 5 running independently after phase 3. Complete both before phase 6. Deployment is a separate decision.
 
 Use the [API contract](https://github.com/Faraz-cell21/code-moderator-be/blob/main/docs/contracts/api.md) and [acceptance matrix](https://github.com/Faraz-cell21/code-moderator-be/blob/main/docs/contracts/acceptance.md) in the backend repository. The [backend plan](https://github.com/Faraz-cell21/code-moderator-be/blob/main/docs/README.md) lists integration work by phase. Record component and browser results for each feature, including keyboard navigation and error states.
 
@@ -8,11 +8,11 @@ Keep server state in TanStack Query, forms in React Hook Form and Zod, and sessi
 
 ## Phase 0 · Baseline and decisions
 
-§§ 17, 22, 24 · `docs`, `tests/unit` · Fixture inventory and API dictionary
+§§ 17, 22, 24 · [Reviewed preview and handoff](phase-0.md) · `docs`, `tests/unit` · Fixture inventory and API dictionary
 
-- [ ] Sketch dashboard, evidence navigation and review flow with fixture data.
-- [ ] Agree on DTO naming, accessible states, focus order and API versioning before generating clients.
-- [ ] Record reviewed mockups and handoff decisions.
+- [x] Sketch dashboard, evidence navigation and review flow with fixture data.
+- [x] Agree on DTO naming, accessible states, focus order and API versioning before generating clients.
+- [x] Record reviewed mockups and handoff decisions.
 
 ## Phase 1 · Foundation and identity
 

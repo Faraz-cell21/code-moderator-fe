@@ -14,7 +14,7 @@
     "preview": "vite preview",
     "typecheck": "tsc",
     "lint": "eslint .",
-    "format:check": "prettier --check src tests *.ts *.js index.html package.json tsconfig.json",
+    "format:check": "prettier --check docs/*.{tsx,ts,css,html} src tests *.ts *.js index.html package.json tsconfig.json",
     "check": "bun run lint && bun run format:check && bun run test && bun run build",
     "test": "vitest run",
     "test:e2e": "playwright test"
